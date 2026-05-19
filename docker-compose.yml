@@ -1,0 +1,50 @@
+version: '3.9'
+
+services:
+  # ── Backend API ─────────────────────────────────────────────────────────────
+  server:
+    build:
+      context: ./server
+      target: production
+    container_name: dataguard-server
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_data:/app/uploads
+    networks:
+      - dataguard-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ── Frontend ─────────────────────────────────────────────────────────────────
+  client:
+    build:
+      context: ./client
+      target: production
+    container_name: dataguard-client
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    networks:
+      - dataguard-network
+
+volumes:
+  uploads_data:
+    driver: local
+
+networks:
+  dataguard-network:
+    driver: bridge

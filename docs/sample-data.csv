@@ -1,0 +1,11 @@
+id,name,email,department,phone
+001,Alice Johnson,alice@example.com,Engineering,555-0101
+002,Bob Smith,bob@example.com,Marketing,555-0102
+003,Alice Johnson,alice@example.com,Engineering,555-0101
+004,Carol White,carol@example.com,HR,555-0103
+005,Dave Brown,dave@example.com,Finance,555-0104
+006,Alice Johnson,alice.j@example.com,Engineering,555-0101
+007,Eve Davis,eve@example.com,Engineering,555-0105
+008,Bob Smith,bob@example.com,Marketing,555-0102
+009,Frank Miller,frank@example.com,Sales,555-0106
+010,Alice Johnson,alice@example.com,Engineering,555-0101

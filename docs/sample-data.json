@@ -1,0 +1,46 @@
+{
+  "description": "Sample test data for the Data Redundancy Removal System",
+  "examples": {
+    "upload_json_records": {
+      "endpoint": "POST /api/upload",
+      "headers": {
+        "Authorization": "Bearer <your_jwt_token>",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "records": [
+          { "id": "001", "name": "Alice Johnson", "email": "alice@example.com", "department": "Engineering" },
+          { "id": "002", "name": "Bob Smith", "email": "bob@example.com", "department": "Marketing" },
+          { "id": "003", "name": "Alice Johnson", "email": "alice@example.com", "department": "Engineering" },
+          { "id": "004", "name": "Carol White", "email": "carol@example.com", "department": "HR" },
+          { "id": "005", "name": "Alice Johnson", "email": "alice.j@example.com", "department": "Engineering" }
+        ]
+      },
+      "expected_result": {
+        "summary": {
+          "total": 5,
+          "unique": 3,
+          "duplicate": 1,
+          "false_positive": 1,
+          "invalid": 0
+        }
+      }
+    },
+    "upload_text": {
+      "endpoint": "POST /api/upload",
+      "body": {
+        "text": "John Doe\nJane Smith\nJohn Doe\nBob Johnson\nJane Smith"
+      }
+    },
+    "validate_only": {
+      "endpoint": "POST /api/validate",
+      "body": {
+        "records": [
+          { "name": "Test User", "email": "test@example.com" },
+          { "name": "", "email": "invalid-email" }
+        ]
+      }
+    }
+  },
+  "sample_csv_content": "id,name,email,department\n001,Alice Johnson,alice@example.com,Engineering\n002,Bob Smith,bob@example.com,Marketing\n003,Alice Johnson,alice@example.com,Engineering\n004,Carol White,carol@example.com,HR\n005,Dave Brown,dave@example.com,Finance"
+}
